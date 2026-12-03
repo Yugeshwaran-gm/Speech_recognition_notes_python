@@ -2,8 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    // baseURL: "http://127.0.0.1:8000",
-    baseURL: "https://speech-recognition-notes-python.onrender.com",
+    baseURL: import.meta.env.API_URL,
     timeout: 0
 });
 

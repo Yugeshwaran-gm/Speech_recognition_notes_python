@@ -11,7 +11,8 @@ def hash_password(password: str):
 def verify_password(plain, hashed):
     return pwd_context.verify(plain, hashed)
 
-def create_token(data: dict, expire_minutes=60):
+def create_token(data: dict, expire_minutes: int | None = None):
     payload = data.copy()
-    payload["exp"] = datetime.utcnow() + timedelta(minutes=expire_minutes)
+    minutes = expire_minutes if expire_minutes is not None else settings.ACCESS_TOKEN_EXPIRE_MINUTES
+    payload["exp"] = datetime.utcnow() + timedelta(minutes=minutes)
     return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)

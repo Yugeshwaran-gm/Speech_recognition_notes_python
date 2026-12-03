@@ -78,13 +78,15 @@ const recognition = useSpeechRecognition(
     }, [listening, recognition]);
 
 const enableMic = async () => {
-    await navigator.mediaDevices.getUserMedia({
+    const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
             echoCancellation: true,
             noiseSuppression: true,
             autoGainControl: true
         }
     });
+    // Release mic stream immediately; SpeechRecognition manages its own audio capture
+    stream.getTracks().forEach((track) => track.stop());
 };
 
 
@@ -100,6 +102,7 @@ const stopListening = () => {
     if (!recognition) return;
     recognition.stop();
     setListening(false);
+    setLivePreview("");
     console.log("Final content:", content);
 };
 const handleSearchChange = (e) => {
